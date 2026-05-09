@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – Apex</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal: #0d6e6e;
+      --teal-dark: #094f4f;
+      --accent: #f4a261;
+      --bg: #f0fafa;
+    }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); }
+
+    /* NAVBAR */
+    .navbar { background: var(--teal); }
+    .navbar-brand { color: #fff !important; font-weight: 600; font-size: 1.3rem; }
+    .nav-link { color: rgba(255,255,255,0.85) !important; }
+    .nav-link:hover { color: var(--accent) !important; }
+
+    /* CARD */
+    .login-card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(13,110,110,0.12);
+      background: #fff;
+    }
+    .card-header-custom {
+      background: var(--teal);
+      color: #fff;
+      border-radius: 16px 16px 0 0;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .card-header-custom h4 { margin: 0; font-weight: 600; }
+
+    /* BUTTON */
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      padding: 10px;
+      transition: background 0.2s;
+    }
+    .btn-teal:hover { background: var(--teal-dark); color: #fff; }
+
+    /* FOOTER */
+    footer { background: var(--teal); color: rgba(255,255,255,0.85); }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* PASSWORD WRAPPER */
+    .pw-wrapper { position: relative; }
+    .pw-toggle {
+      position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer; color: #888; font-size: 0.85rem;
+      background: none; border: none;
+    }
+
+    /* FEATURES COLUMN */
+    .feature-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1.2rem; }
+    .feature-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(13,110,110,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">⬡ Apex</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon" style="filter:invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container py-5">
+  <div class="row align-items-center justify-content-center g-4">
+
+    <!-- FEATURES (hidden on mobile) -->
+    <div class="col-lg-5 d-none d-lg-block">
+      <h2 style="color:var(--teal); font-weight:600; margin-bottom:1.5rem;">Welcome back!</h2>
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div>
+          <strong>Secure Login</strong>
+          <p class="mb-0 text-muted" style="font-size:0.9rem;">Your data is protected with end-to-end encryption.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div>
+          <strong>Fast Access</strong>
+          <p class="mb-0 text-muted" style="font-size:0.9rem;">Get back to where you left off instantly.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌐</div>
+        <div>
+          <strong>Cross-Device Sync</strong>
+          <p class="mb-0 text-muted" style="font-size:0.9rem;">Access your account from any device, anytime.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="col-12 col-md-8 col-lg-5">
+      <div class="login-card">
+        <div class="card-header-custom">
+          <h4>Sign In</h4>
+          <p class="mb-0 mt-1" style="font-size:0.85rem;opacity:0.85;">Enter your credentials to continue</p>
+        </div>
+        <div class="p-4">
+
+          <!-- Alert box -->
+          <div id="alertBox" class="alert d-none" role="alert"></div>
+
+          <!-- FORM -->
+          <div id="loginForm">
+            <div class="mb-3">
+              <label class="form-label fw-500">Email address</label>
+              <input type="email" id="email" class="form-control" placeholder="you@example.com"/>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="pw-wrapper">
+                <input type="password" id="password" class="form-control pe-5" placeholder="Enter password"/>
+                <button class="pw-toggle" onclick="togglePw('password','pwEye')" id="pwEye">👁</button>
+              </div>
+              <div class="invalid-feedback">Password must be at least 6 characters.</div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMe"/>
+                <label class="form-check-label" for="rememberMe" style="font-size:0.9rem;">Remember me</label>
+              </div>
+              <a href="#" style="font-size:0.9rem;color:var(--teal);">Forgot password?</a>
+            </div>
+
+            <button class="btn btn-teal w-100" onclick="submitLogin()">Sign In</button>
+
+            <p class="text-center mt-3 mb-0" style="font-size:0.9rem;">
+              Don't have an account? <a href="register.html" style="color:var(--teal);font-weight:500;">Register here</a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="py-4 mt-5">
+  <div class="container text-center">
+    <p class="mb-1">© 2025 Apex Inc. All rights reserved.</p>
+    <p class="mb-0" style="font-size:0.85rem;">
+      <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="#">Terms of Service</a> &nbsp;|&nbsp;
+      <a href="#">Contact Us</a>
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // --- SHOW / HIDE PASSWORD ---
+  function togglePw(inputId, btnId) {
+    const input = document.getElementById(inputId);
+    const btn   = document.getElementById(btnId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁';
+    }
+  }
+
+  // --- SHOW ALERT ---
+  function showAlert(msg, type) {
+    const box = document.getElementById('alertBox');
+    box.className = 'alert alert-' + type;
+    box.textContent = msg;
+    box.classList.remove('d-none');
+  }
+
+  // --- LOGIN SUBMIT ---
+  function submitLogin() {
+    const emailEl = document.getElementById('email');
+    const passEl  = document.getElementById('password');
+    let valid = true;
+
+    // Validate email
+    if (!emailEl.value || !/\S+@\S+\.\S+/.test(emailEl.value)) {
+      emailEl.classList.add('is-invalid');
+      emailEl.classList.remove('is-valid');
+      valid = false;
+    } else {
+      emailEl.classList.remove('is-invalid');
+      emailEl.classList.add('is-valid');
+    }
+
+    // Validate password
+    if (passEl.value.length < 6) {
+      passEl.classList.add('is-invalid');
+      passEl.classList.remove('is-valid');
+      valid = false;
+    } else {
+      passEl.classList.remove('is-invalid');
+      passEl.classList.add('is-valid');
+    }
+
+    if (!valid) return;
+
+    // Simulate AJAX login
+    showAlert('⏳ Verifying your credentials...', 'info');
+    const fakeRegistered = ['test@example.com', 'user@apex.com', 'admin@apex.com'];
+
+    setTimeout(() => {
+      if (fakeRegistered.includes(emailEl.value.toLowerCase())) {
+        showAlert('✅ Login successful! Redirecting...', 'success');
+      } else {
+        showAlert('❌ No account found with this email.', 'danger');
+      }
+    }, 1400);
+  }
+</script>
+</body>
+</html>
